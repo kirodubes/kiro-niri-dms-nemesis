@@ -19,7 +19,9 @@ loader). **Hold (Erik, 2026-11-29): nothing from here goes to production until E
 `Kiro-HQ/Kirotux/LAYERED-DEFAULTS-TESTPLAN.md`.
 
 **Known gaps:** the premium app (`kirotux-niri-premium`, `knp_niri.py` `Edition.cfg()`) reads current values from the
-user's `cfg/*.kdl`, which go stale under the loader (keyboard layout now in `keyboard.kdl`). Not tested here:
+user's `cfg/*.kdl`, which go stale under the loader (keyboard layout now in `keyboard.kdl`). It only reads them: its writes go to
+`kirotux-appearance.kdl`, which the loader includes last, so settings still apply. DMS and mako race for the
+notification name (production too). The fallback notification's `-a Kiro` (`ea40596`) was not run on riker. Not tested here:
 U10 (bind override, not visible over IPC), U17 (premium app not installed on the test SSD).
 
 
