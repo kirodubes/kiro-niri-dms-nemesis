@@ -21,6 +21,6 @@ awk '
     $0 == "// The app writes your changes to kirotux-appearance.kdl in this folder; it only holds the values you" { next }
     $0 == "// changed there. No file = this edition'"'"'s own look. Put your own changes ABOVE this line." { next }
     $0 == "include optional=true \"kirotux-appearance.kdl\"" { next }
-    { sub(/\r$/, ""); lines[++n] = $0 }
+    { lines[++n] = $0 }
     END { while (n > 0 && lines[n] ~ /^[ \t]*$/) n--; for (i = 1; i <= n; i++) print lines[i] }
 ' "${1:--}"
