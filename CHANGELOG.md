@@ -1,5 +1,49 @@
 # Changelog
 
+## 2026.12.02
+
+### What Changed
+- New testing twin `kiro-niri-dms-nemesis` (opt-in, not on any ISO), cloned with full history from production
+  `f1a5411`. It pilots layered defaults for niri: Kiro's niri config is read from the package, so a package update
+  reaches users who already have the edition, without `skell`. User changes go into `custom.kdl`, the installer's
+  keyboard layout into `keyboard.kdl`, and the premium app's `kirotux-appearance.kdl` still loads last.
+- A user without `~/.config/kiro-niri-dms/` now gets it at login. Before, niri started on its built-in config: no
+  DMS bar, no Kiro keys, an error on screen (riker, 2026-12-02: the edition was installed after the user was made).
+
+### Technical Details
+- `usr/share/kiro-niri-dms-nemesis/loader.kdl` (first line `// kiro-layered-loader`) becomes the user's
+  `config.kdl`: `include "/usr/share/kiro/kiro-niri-dms/kiro-niri-dms/config.kdl"`, then optional `keyboard.kdl`,
+  `custom.kdl` and `kirotux-appearance.kdl`. niri resolves the golden file's `./cfg/*.kdl` next to the golden file.
+  `NIRI_CONFIG` stays the user's `config.kdl` (the premium app and edition detection read it). Production ships the
+  same golden copy, so a loader keeps working after going back to `kiro-niri-dms`.
+- `usr/bin/kiro-niri-dms-session`, as the user before `exec niri-session`: a missing folder is copied from skel
+  (whose `config.kdl` is the loader); an unedited `config.kdl` + `cfg/*.kdl` (hash in `shipped-hashes.txt`) is
+  backed up and swapped, and a layout keyboard-from-installer.sh wrote into `cfg/input.kdl` moves into `keyboard.kdl`;
+  anything else (edits, extra files, links, CRLF) gets `LAYERED-DEFAULTS.txt` once. Once layered, an older unedited
+  loader and unedited `scripts/*.sh` are brought up to date at every login (the golden `autostart.kdl` runs the
+  user's scripts, so an old keyboard script kept writing to the no longer read `cfg/input.kdl`). niri has no
+  conditional include: when the golden copy is missing, the wrapper writes `.kiro-fallback.kdl` (the user's own
+  `cfg/` + the optional files + a critical notification) and points `NIRI_CONFIG` at it.
+- `usr/share/kiro-niri-dms-nemesis/normalise` drops what Kiro's own tools change in a user copy before hashing: the
+  `layout`/`variant` lines and the include block the premium app appends to an older `config.kdl`. The recipe hashes
+  every committed version of `config.kdl`, `cfg/*.kdl`, `scripts/*.sh` and the loader through the same script.
+- `scripts/keyboard-from-installer.sh`: with the loader in place it writes `keyboard.kdl` (once) instead of editing
+  `cfg/input.kdl`. The only skel file that differs from production.
+- Tested 2026-12-02 on riker (Hyprland DMS SSD + this edition, 3 screens, RTX 2060), throwaway users through a
+  temporary SDDM autologin, then removed: no folder (created, DMS up, Belgian from the installer), swap at login with
+  a golden-only test workspace reaching the user while the edited control kept the old config, `custom.kdl` over
+  Kiro, the premium file over `custom.kdl`, broken files (niri keeps the last valid config, as production), stale
+  user `cfg/` ignored, 5 reloads without duplicates, a golden edit picked up live, the DMS colours include, golden
+  copy missing (fallback + notification on screen), a new user from skel, and back to production with the loader.
+  Wrapper edge cases (unedited, run twice, edited, extra file, CRLF, link, no config.kdl, no folder, installer layout,
+  read-only folder, space in the path, edited loader) checked on hq against scratch homes, `niri validate` on both.
+
+### Files Modified
+- `usr/share/kiro-niri-dms-nemesis/loader.kdl`, `usr/share/kiro-niri-dms-nemesis/normalise` (new)
+- `usr/bin/kiro-niri-dms-session`
+- `etc/skel/.config/kiro-niri-dms/scripts/keyboard-from-installer.sh`
+- `README.md`, `CLAUDE.md`, `CHANGELOG.md`
+
 ## 2026.12.01
 
 ### What Changed

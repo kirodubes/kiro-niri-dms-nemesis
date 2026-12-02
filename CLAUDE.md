@@ -1,4 +1,27 @@
-# kiro-niri-dms — Claude project instructions
+# kiro-niri-dms-nemesis — Claude project instructions
+
+**This is kiro-niri-dms-nemesis, the testing twin of `~/KIRO/kiro-niri-dms`** (cloned with full history from
+production `f1a5411`, 2026-12-02). Package `kiro-niri-dms-nemesis` (build dir
+`~/KIRO-PKG-BUILD-APPS/kiro-niri-dms-nemesis`, flow `flow-kiro-niri-dms-nemesis`, nemesis_repo) provides/conflicts
+`kiro-niri-dms`: an opt-in swap, never on an ISO list. It pilots **layered defaults** for niri (MASTER_TODO P2, same
+pattern as `kiro-hyprland-impasto-nemesis`): the user's `config.kdl` is the loader
+(`usr/share/kiro-niri-dms-nemesis/loader.kdl`) that includes the golden copy
+`/usr/share/kiro/kiro-niri-dms/kiro-niri-dms/config.kdl`, then `keyboard.kdl`, `custom.kdl`, `kirotux-appearance.kdl`.
+The session wrapper creates a missing folder from skel, swaps unedited configs (hashes in `shipped-hashes.txt`,
+normalised by `usr/share/kiro-niri-dms-nemesis/normalise`), keeps unedited `scripts/*.sh` and the loader current, and
+falls back to `.kiro-fallback.kdl` when the golden copy is missing. Edited configs are left with `LAYERED-DEFAULTS.txt`.
+`etc/skel` stays identical to production except `scripts/keyboard-from-installer.sh` (writes `keyboard.kdl` under the
+loader). **Hold (Erik, 2026-11-29): nothing from here goes to production until Erik lifts it.**
+
+**Sync direction: production → twin, before every nemesis flow** (as the impasto twin). Remote `production` =
+`~/KIRO/kiro-niri-dms`: `git fetch production && git merge production/main` first, so new production versions of
+`config.kdl`/`cfg/`/`scripts/` are in the hash list. Test plan + run record:
+`Kiro-HQ/Kirotux/LAYERED-DEFAULTS-TESTPLAN.md`.
+
+**Known gaps:** the premium app (`kirotux-niri-premium`, `knp_niri.py` `Edition.cfg()`) reads current values from the
+user's `cfg/*.kdl`, which go stale under the loader (keyboard layout now in `keyboard.kdl`). Not tested here:
+U10 (bind override, not visible over IPC), U17 (premium app not installed on the test SSD).
+
 
 ## Overview
 Config package for the **Kiro niri + DankMaterialShell edition** — the Material-3 member of the
