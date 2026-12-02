@@ -126,6 +126,25 @@ layer_defaults() {
 layer_defaults || true
 
 NIRI_CONFIG="$HOME/.config/kiro-niri-dms/config.kdl"
+
+# The loader includes the package's copy, and niri has no conditional include: if that copy is gone
+# (files deleted by hand, a broken disk), niri would start on its built-in config with no Kiro keys.
+# Then load this folder's own cfg/ copies instead (in config.kdl's order), and say so.
+if [ "$(head -n 1 "$NIRI_CONFIG" 2>/dev/null)" = "// kiro-layered-loader" ] && [ ! -f "$golden/config.kdl" ] \
+	&& [ -f "$config_dir/cfg/keybinds.kdl" ]; then
+	fallback="$config_dir/.kiro-fallback.kdl"
+	{
+		echo "// Made at login by kiro-niri-dms-session because $golden is missing."
+		for name in animation autostart keybinds input display layout rules misc; do
+			echo "include optional=true \"./cfg/$name.kdl\""
+		done
+		echo 'include optional=true "keyboard.kdl"'
+		echo 'include optional=true "custom.kdl"'
+		echo 'include optional=true "kirotux-appearance.kdl"'
+		echo "spawn-sh-at-startup \"sleep 8; notify-send -u critical Kiro '$golden is missing, so the cfg/ files in your own folder were loaded. Reinstall kiro-niri-dms-nemesis to fix it.'\""
+	} > "$fallback" && NIRI_CONFIG="$fallback"
+fi
+
 export NIRI_CONFIG
 systemctl --user set-environment "NIRI_CONFIG=$NIRI_CONFIG" 2>/dev/null || true
 
