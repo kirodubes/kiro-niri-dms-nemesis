@@ -9,6 +9,8 @@
   keyboard layout into `keyboard.kdl`, and the premium app's `kirotux-appearance.kdl` still loads last.
 - A user without `~/.config/kiro-niri-dms/` now gets it at login. Before, niri started on its built-in config: no
   DMS bar, no Kiro keys, an error on screen (riker, 2026-12-02: the edition was installed after the user was made).
+- DMS keeps the notifications at login: the same `mako.service` drop-in as production kiro-niri-dms (33da4cd), so
+  mako, D-Bus activated by an early notification, can't take `org.freedesktop.Notifications` from DMS.
 
 ### Technical Details
 - `usr/share/kiro-niri-dms-nemesis/loader.kdl` (first line `// kiro-layered-loader`) becomes the user's
@@ -37,12 +39,15 @@
   copy missing (fallback + notification on screen), a new user from skel, and back to production with the loader.
   Wrapper edge cases (unedited, run twice, edited, extra file, CRLF, link, no config.kdl, no folder, installer layout,
   read-only folder, space in the path, edited loader) checked on hq against scratch homes, `niri validate` on both.
+- `usr/lib/systemd/user/mako.service.d/kiro-niri-dms.conf`: refuses mako while `NIRI_CONFIG` points into
+  `~/.config/kiro-niri-dms/` and niri runs. The folder pattern also covers this twin's `.kiro-fallback.kdl`.
 
 ### Files Modified
 - `usr/share/kiro-niri-dms-nemesis/loader.kdl`, `usr/share/kiro-niri-dms-nemesis/normalise` (new)
 - `usr/bin/kiro-niri-dms-session`
 - `etc/skel/.config/kiro-niri-dms/scripts/keyboard-from-installer.sh`
 - `README.md`, `CLAUDE.md`, `CHANGELOG.md`
+- `usr/lib/systemd/user/mako.service.d/kiro-niri-dms.conf` (new)
 
 ## 2026.12.01
 
