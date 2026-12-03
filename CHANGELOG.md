@@ -13,6 +13,11 @@
 - `usr/share/kiro-niri-dms-nemesis/normalise`: awk range `/Live ISO only/, /calamares_polkit/ { next }`, the same
   range `kiro_final` deletes with sed. The wrapper and the recipe both hash through `normalise`, so the shipped and the
   installer-stripped file now give one hash; files without the block hash as before.
+- **26.12-04 installed on picard** (ISO install of Niri DMS, updated from production 26.11-06 to 26.12-02 first):
+  every file of the real config (`config.kdl`, all `cfg/*.kdl`, the stripped `autostart.kdl` included) is now in the
+  hash list. `kirotux-break-test.sh`: 25 PASS, 0 FAIL (shared login cases, DMS owns notifications, mako refused, ISO
+  install swapped with a backup, `niri validate` ok, installer keyboard moved to `keyboard.kdl`, edited config left
+  with a note, missing folder created from skel).
 
 ### Files Modified
 - `usr/share/kiro-niri-dms-nemesis/normalise`
