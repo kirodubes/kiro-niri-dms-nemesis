@@ -18,6 +18,9 @@
   hash list. `kirotux-break-test.sh`: 25 PASS, 0 FAIL (shared login cases, DMS owns notifications, mako refused, ISO
   install swapped with a backup, `niri validate` ok, installer keyboard moved to `keyboard.kdl`, edited config left
   with a note, missing folder created from skel).
+  Real logout + login on picard: loader swapped in (backup `.kiro-before-layered-20261203-133207`), the installer's
+  Belgian layout moved to `keyboard.kdl` and active, `niri validate` ok, DMS up and owning notifications, no
+  user-journal warnings.
 
 ### Files Modified
 - `usr/share/kiro-niri-dms-nemesis/normalise`
