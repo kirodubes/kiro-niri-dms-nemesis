@@ -25,6 +25,8 @@ notification name (production too). The fallback notification's `-a Kiro` (`ea40
 U10 (bind override, not visible over IPC), U17 (premium app not installed on the test SSD).
 
 
+**Break test (every test round, Erik 2026-12-03):** `~/.bin/kirotux-break-test.sh --host <box-ip> kiro-niri-dms-nemesis` on the box with this package installed (shared login cases + this twin's `cases_kiro-niri-dms-nemesis`); add cases there when a round adds something new. It builds its "ISO install" homes from the golden copy with `kiro_final`'s Calamares strip applied.
+
 ## Overview
 Config package for the **Kiro niri + DankMaterialShell edition** — the Material-3 member of the
 KIROTUX Wayland line, sibling to [kiro-niri](../kiro-niri-noctalia/CLAUDE.md) (noctalia-shell) and
