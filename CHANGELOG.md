@@ -64,7 +64,8 @@
   user `cfg/` ignored, 5 reloads without duplicates, a golden edit picked up live, the DMS colours include, golden
   copy missing (fallback + notification on screen), a new user from skel, and back to production with the loader.
   Wrapper edge cases (unedited, run twice, edited, extra file, CRLF, link, no config.kdl, no folder, installer layout,
-  read-only folder, space in the path, edited loader) checked on hq against scratch homes, `niri validate` on both.
+  read-only folder, space in the path, edited loader) checked on the main dev machine against scratch homes,
+  `niri validate` on both.
 - `usr/lib/systemd/user/mako.service.d/kiro-niri-dms.conf`: refuses mako while `NIRI_CONFIG` points into
   `~/.config/kiro-niri-dms/` and niri runs. The folder pattern also covers this twin's `.kiro-fallback.kdl`.
 
