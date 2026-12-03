@@ -10,12 +10,15 @@
 #   tools change in the user's copy, so the session wrapper can tell an untouched file from an
 #   edited one: the keyboard layout/variant lines (keyboard-from-installer.sh) and the include block
 #   Kirotux Niri Premium appends to an older config.kdl. Trailing blank lines are dropped too.
+#   Also the live-ISO Calamares block ("Live ISO only" .. calamares_polkit), which kiro_final
+#   strips on install: without this, every ISO install counted as edited.
 # Why:
 #   The PKGBUILD hashes every shipped version through this same script, so both sides always
 #   normalise the same way.
 #####################################################################
 
 awk '
+    /Live ISO only/, /calamares_polkit/ { next }
     /^[ \t]*(layout|variant) "[^"]*"/ { next }
     $0 == "// ── Kirotux Niri Premium (keep this line LAST) ──────────────────────────────────" { next }
     $0 == "// The app writes your changes to kirotux-appearance.kdl in this folder; it only holds the values you" { next }

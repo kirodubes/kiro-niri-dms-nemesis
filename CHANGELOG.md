@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- **Layered defaults now also reach users installed from the ISO.** The installer strips the live-only Calamares
+  lines from `cfg/autostart.kdl`, so on every ISO install that file matched no shipped version and the config counted
+  as "edited": the loader was never swapped in. Found by reading this twin after the same bug turned up in
+  kiro-hyprland-impasto-nemesis on riker; checked against the 26.12-03 hash list (stripped `autostart.kdl`: unknown).
+- Synced with production (mako drop-in matches any `NIRI_CONFIG` in the edition's folder).
+
+### Technical Details
+- `usr/share/kiro-niri-dms-nemesis/normalise`: awk range `/Live ISO only/, /calamares_polkit/ { next }`, the same
+  range `kiro_final` deletes with sed. The wrapper and the recipe both hash through `normalise`, so the shipped and the
+  installer-stripped file now give one hash; files without the block hash as before.
+
+### Files Modified
+- `usr/share/kiro-niri-dms-nemesis/normalise`
+- `CHANGELOG.md`
+
 ## 2026.12.02
 
 ### What Changed
