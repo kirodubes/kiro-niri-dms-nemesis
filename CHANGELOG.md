@@ -10,6 +10,8 @@
 - Synced with production (mako drop-in matches any `NIRI_CONFIG` in the edition's folder).
 
 ### Technical Details
+- The "no config folder" branch of `layer_defaults()` now calls `kiro-seed-config .config/kiro-niri-dms`
+  (kiro-system-files, guarded), the helper every Kiro tiling-WM launcher shares, instead of its own `cp -r`.
 - `usr/share/kiro-niri-dms-nemesis/normalise`: awk range `/Live ISO only/, /calamares_polkit/ { next }`, the same
   range `kiro_final` deletes with sed. The wrapper and the recipe both hash through `normalise`, so the shipped and the
   installer-stripped file now give one hash; files without the block hash as before.

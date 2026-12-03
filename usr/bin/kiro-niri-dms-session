@@ -69,8 +69,7 @@ layer_defaults() {
 
 	# No folder at all: the edition arrived after this user was made. skel's config.kdl is the loader.
 	if [ ! -e "$config_dir" ] && [ ! -L "$config_dir" ]; then
-		[ -d "$skel" ] || return 0
-		mkdir -p "${config_dir%/*}" && cp -r "$skel" "$config_dir"
+		[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/kiro-niri-dms
 		return 0
 	fi
 	[ -f "$config_dir/config.kdl" ] || return 0
