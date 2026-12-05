@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **Super+Shift+R reloads the niri config** (Erik: the reload key, the same as on the other editions). It was niri's default "cycle window height", which moves to Super+Ctrl+Shift+R. The key runs `niri msg action load-config-file`: `load-config-file` is not accepted as a bind action in the config (`niri validate`: invalid value).
+
+### Technical Details
+- `cfg/keybinds.kdl` + `keybindings.txt`; `niri validate` passes.
+
+### Files Modified
+- `cfg/keybinds.kdl`, `keybindings.txt`
+
 ## 2026.12.03
 
 ### What Changed

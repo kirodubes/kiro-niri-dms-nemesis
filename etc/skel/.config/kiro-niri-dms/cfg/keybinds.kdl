@@ -147,7 +147,8 @@ binds {
     Mod+Period                          { expel-window-from-column; }
 
     Mod+R                               { switch-preset-column-width; }
-    Mod+Shift+R                         { switch-preset-window-height; }
+    Mod+Ctrl+Shift+R                    { switch-preset-window-height; }
+    Mod+Shift+R                         hotkey-overlay-title="Reload the niri config" { spawn "niri" "msg" "action" "load-config-file"; }
     Mod+Ctrl+R                          { reset-window-height; }
 
     // ─── Workspaces ───
