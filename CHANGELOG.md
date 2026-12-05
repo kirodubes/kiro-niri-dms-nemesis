@@ -4,12 +4,18 @@
 
 ### What Changed
 - **Super+Shift+R reloads the niri config** (Erik: the reload key, the same as on the other editions). It was niri's default "cycle window height", which moves to Super+Ctrl+Shift+R. The key runs `niri msg action load-config-file`: `load-config-file` is not accepted as a bind action in the config (`niri validate`: invalid value).
+- **The terminal config survives noctalia.** The alacritty config this edition writes had its import on one line;
+  noctalia's apply.sh (on the same account) then added its theme without a comma, and alacritty showed a red error
+  bar and ignored the file. The import is now a multi-line list, and a file broken that way is repaired at login.
 
 ### Technical Details
 - `cfg/keybinds.kdl` + `keybindings.txt`; `niri validate` passes.
+- scripts/alacritty-colours.sh: multi-line import with a trailing comma; before the exists-check, sed puts the comma
+  back in a broken one-line import. Checked with noctalia 5.6.0 apply.sh and tomllib (all cases valid).
 
 ### Files Modified
 - `cfg/keybinds.kdl`, `keybindings.txt`
+- etc/skel/.config/kiro-niri-dms/scripts/alacritty-colours.sh
 
 ## 2026.12.03
 
