@@ -11,7 +11,7 @@ The session wrapper creates a missing folder from skel, swaps unedited configs (
 normalised by `usr/share/kiro-niri-dms-nemesis/normalise`), keeps unedited `scripts/*.sh` and the loader current, and
 falls back to `.kiro-fallback.kdl` when the golden copy is missing. Edited configs are left with `LAYERED-DEFAULTS.txt`.
 `etc/skel` stays identical to production except `scripts/keyboard-from-installer.sh` (writes `keyboard.kdl` under the
-loader). **Hold (Erik, 2026-11-29): nothing from here goes to production until Erik lifts it.**
+loader) and, since 2026-12-05, the AZERTY workspace binds in `cfg/keybinds.kdl` (Mod+eacute …). **Hold (Erik, 2026-11-29): nothing from here goes to production until Erik lifts it.**
 
 **Sync direction: production → twin, before every nemesis flow** (as the impasto twin). Remote `production` =
 `~/KIRO/kiro-niri-dms`: `git fetch production && git merge production/main` first, so new production versions of
